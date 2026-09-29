@@ -2,24 +2,32 @@
 
 @theme {
   /* Brand */
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
+  --color-primary: #9b6cff;
+  --color-primary-soft: #d9c7ff;
 
-  /* Backgrounds */
-  --color-background: #f8fafc;
-  --color-surface: #ffffff;
+  /* Light theme */
+  --color-background: #ffffff;
+  --color-surface: #e8f0ff;
+  --color-text: #0b1020;
+  --color-text-muted: #5a7094;
 
-  /* Text */
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
+  /* Dark theme */
+  --color-background-dark: #19243a;
+  --color-surface-dark: #202f54;
+  --color-text-dark: #e8f0ff;
+  --color-text-muted-dark: #91a4c4;
 
-  /* Borders */
-  --color-border: #e2e8f0;
+  /* UI */
+  --color-border: #91a4c4;
 
   /* Status */
   --color-success: #16a34a;
   --color-warning: #d97706;
   --color-error: #dc2626;
+
+  /* Fonts */
+  --font-sans: "Sora", sans-serif;
+  --font-code: "Syne", sans-serif;
 }
 
 html,
@@ -31,4 +39,5 @@ body {
   margin: 0;
   background-color: var(--color-background);
   color: var(--color-text);
+  font-family: var(--font-sans);
 }
