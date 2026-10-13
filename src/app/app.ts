@@ -1,10 +1,16 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { TuiRoot } from '@taiga-ui/core';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, TuiRoot],
   selector: 'app-root',
-  template: `<router-outlet/>`,
+  template: `
+  <tui-root>
+    <router-outlet />
+  </tui-root>  
+  `,
+
 })
 export class App {
   protected readonly title = signal('frontend');
