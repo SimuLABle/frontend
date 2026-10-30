@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "copy-taiga-icons": "node scripts/copy-taiga-icons.cjs"
   },
   "private": true,
   "packageManager": "npm@10.9.8",

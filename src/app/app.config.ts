@@ -1,6 +1,6 @@
-import { provideTaiga } from '@taiga-ui/core';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { provideTaiga, tuiAssetsPathProvider } from '@taiga-ui/core';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -8,6 +8,6 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideTaiga(),
-    provideTaiga(),
+    tuiAssetsPathProvider('assets/taiga-ui/icons'),
   ],
 };
