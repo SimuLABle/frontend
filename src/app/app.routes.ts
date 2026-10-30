@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { GatewayComponent } from './core/guards/services/layout/gateway/gateway.component';
-import { HomePage } from './features/home/home.page';
+import { GatewayComponent } from './layout/gateway/gateway.component';
+import { HomePage } from './pages/home/home.page';
 
 export const routes: Routes = [
   {
