@@ -11,6 +11,6 @@ import { TuiButton, type TuiSizeXL, type TuiSizeXS } from '@taiga-ui/core';
 export class ButtonComponent {
   @Input() size: TuiSizeXS | TuiSizeXL = 'm';
   @Input() appearance = 'primary';
-  @Input() disabled: boolean = false;
+  @Input() disabled = false;
   @Input() type: 'button' | 'submit' | 'reset' = 'button';
 }
