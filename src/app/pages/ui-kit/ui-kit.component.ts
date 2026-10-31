@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TuiIcon } from '@taiga-ui/core';
 import { AccordionComponent } from '../../ui/accordion';
+import { BadgeComponent } from '../../ui/badge';
 import { ButtonComponent } from '../../ui/button';
 
 @Component({
@@ -9,6 +10,7 @@ import { ButtonComponent } from '../../ui/button';
   imports: [
     AccordionComponent,
     ButtonComponent,
+    BadgeComponent,
     TuiIcon,
   ],
   templateUrl: './ui-kit.component.html',
