@@ -1,0 +1,78 @@
+@import '@taiga-ui/styles/utils';
+
+:host {
+  display: inline-block;
+}
+
+[tuiAppearance][data-appearance='accent'] {
+  background: var(--color-accent-soft);
+  color: var(--color-text-contrast);
+  box-shadow: var(--shadow);
+
+  .appearance-hover({
+    background: var(--color-accent-light);
+  });
+
+.appearance-focus({
+  border: 3px solid var(--color-accent);
+  outline-offset: -3px;
+});
+}
+
+[tuiAppearance][data-appearance='primary'] {
+  background: var(--color-bg-contrast);
+  color: var(--color-text-contrast);
+
+  .appearance-hover({
+    background: var(--color-bg-contrast);
+  });
+
+.appearance-focus({
+  border: 3px solid var(--color-accent);
+  outline-offset: -3px;
+});
+}
+
+[tuiAppearance][data-appearance='secondary'] {
+  background: var(--color-surface-secondary);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+
+  .appearance-hover({
+    background: var(--color-surface);
+  });
+
+.appearance-focus({
+  border: 3px solid var(--color-accent);
+  outline-offset: -3px;
+});
+}
+
+[tuiAppearance][data-appearance='flat'] {
+  background: transparent;
+  color: var(--color-text);
+
+  .appearance-hover({
+    background: var(--color-surface);
+  });
+
+.appearance-focus({
+  border: 3px solid var(--color-accent);
+  outline-offset: -3px;
+});
+}
+
+[tuiAppearance][data-appearance='outline'] {
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+
+  .appearance-hover({
+    box-shadow: inset 0 0 0 2px var(--color-accent);
+  });
+
+.appearance-focus({
+  border: 3px solid var(--color-accent);
+  outline-offset: -3px;
+});
+}

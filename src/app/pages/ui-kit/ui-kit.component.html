@@ -1,0 +1,114 @@
+<main class="ui-kit" [class.dark]="darkMode()">
+  <header class="toolbar">
+    <h1>UI Kit <small>Taiga UI</small></h1>
+    <app-button appearance="secondary" size="m" (click)="toggleDarkMode()">
+      <tui-icon [icon]="darkMode() ? '@tui.sun' : '@tui.moon'" />
+      {{ darkMode() ? 'Light' : 'Dark' }} mode
+    </app-button>
+  </header>
+
+  <section class="kit-section">
+    <h2>Button <code>tuiButton</code></h2>
+    <div class="samples">
+      <div class="sample">
+        <label>Size xs</label>
+        <app-button size="xs">Button</app-button>
+      </div>
+      <div class="sample">
+        <label>Size s</label>
+        <app-button size="s">Button</app-button>
+      </div>
+      <div class="sample">
+        <label>Size m</label>
+        <app-button size="m">Button</app-button>
+      </div>
+      <div class="sample">
+        <label>Size l</label><app-button size="l">Button</app-button>
+      </div>
+
+      <div class="sample">
+        <label>Primary</label>
+        <app-button appearance="primary">Primary</app-button>
+      </div>
+      <div class="sample">
+        <label>Accent</label>
+        <app-button appearance="accent">Accent</app-button>
+      </div>
+      <div class="sample">
+        <label>Secondary</label>
+        <app-button appearance="secondary">Secondary</app-button>
+      </div>
+      <div class="sample">
+        <label>Flat</label>
+        <app-button appearance="flat">Flat</app-button>
+      </div>
+      <div class="sample"><label>Outline</label><app-button appearance="outline">Outline</app-button>
+      </div>
+      <div class="sample">
+        <label>Disabled</label>
+        <app-button [disabled]="true">
+          Disabled
+        </app-button>
+      </div>
+
+      <div class="sample">
+        <label>Icon start</label>
+        <app-button appearance="accent">
+          <tui-icon icon="@tui.plus" />
+          Add item
+        </app-button>
+      </div>
+      <div class="sample">
+        <label>Icon end</label>
+        <app-button>
+          See more
+          <tui-icon icon="@tui.chevron-down" />
+        </app-button>
+      </div>
+      <div class="sample">
+        <label>Icon only</label>
+        <app-button appearance="secondary" aria-label="Settings">
+          <tui-icon icon="@tui.settings" />
+        </app-button>
+      </div>
+    </div>
+  </section>
+
+  <section class="kit-section">
+    <h2>Icon <code>tui-icon</code></h2>
+    <div class="samples icon-samples">
+
+      <div class="sample">
+        <label>Search</label>
+        <tui-icon icon="@tui.search" />
+      </div>
+
+      <div class="sample">
+        <label>Plus</label>
+        <tui-icon icon="@tui.plus" />
+      </div>
+
+      <div class="sample">
+        <label>Check</label>
+        <tui-icon icon="@tui.check" />
+      </div>
+
+      <div class="sample">
+        <label>Settings</label>
+        <tui-icon icon="@tui.settings" />
+      </div>
+
+      <div class="sample">
+        <label>Calendar</label>
+        <tui-icon icon="@tui.calendar" />
+      </div>
+
+      <div class="sample">
+        <label>Chevron down</label>
+        <tui-icon icon="@tui.chevron-down" />
+      </div>
+
+    </div>
+  </section>
+
+</main>

@@ -1,48 +1,70 @@
 @import "tailwindcss";
 
-@theme {
-  /* Brand */
-  --color-primary: #9b6cff;
-  --color-primary-soft: #d9c7ff;
-
-  /* Light theme */
-  --color-background: #ffffff;
-  --color-surface: #e8f0ff;
-  --color-text: #0b1020;
-  --color-text-muted: #5a7094;
-
-  /* Dark theme */
-  --color-background-dark: #19243a;
-  --color-surface-dark: #202f54;
-  --color-text-dark: #e8f0ff;
-  --color-text-muted-dark: #91a4c4;
-
-  /* UI */
-  --color-border: #91a4c4;
-
-  /* Status */
-  --color-success: #16a34a;
-  --color-warning: #d97706;
-  --color-error: #dc2626;
-
-  /* Fonts */
-  --font-sans: "Sora", sans-serif;
-  --font-code: "Syne", sans-serif;
-}
+@theme {}
 
 html,
 body {
   min-height: 100%;
+  margin: 0;
 }
 
 body {
-  margin: 0;
-  background-color: var(--color-background);
+  background: var(--color-background);
   color: var(--color-text);
-  font-family: var(--font-sans);
+  font-family: var(--font-text);
 }
 
 :root {
-  --tui-background-accent-1: var(--color-primary);
-  --tui-accent: var(--color-yellow-300);
+  --shadow: 0 1px 2px rgb(11 16 32 / .15), 0 4px 10px rgb(11 16 32 / .10);
+
+  --color-text: #0b1020;
+  --color-text-secondary: #202f54;
+  --color-text-contrast: #ffffff;
+
+  --color-bg: #fbf9ff;
+  --color-bg-secondary: #ffffff;
+  --color-bg-accent: #eee5ff;
+  --color-surface: #e8f0ff;
+  --color-surface-secondary: #cbd8ed;
+  --color-bg-contrast: #0b1020;
+
+  --color-border: #5a7094;
+  --color-border-soft: #91a4c4;
+
+  --color-accent: #8052e6;
+  --color-accent-soft: #9b6cff;
+  --color-accent-light: #bfa7f0;
+  --color-accent-light-soft: #d9c7ff;
+
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+  --color-info: #1b89d3;
+
+  /* Fonts */
+  --font-title: "Sora", sans-serif;
+  --font-text: "Syne", sans-serif;
+  --font-code: "Fira Code", monospace;
+}
+
+html.dark,
+.dark {
+  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 4px 10px rgb(0 0 0 / .3);
+
+  --color-text: #fbf9ff;
+  --color-text-secondary: #91a4c4;
+  --color-text-contrast: #121a2e;
+
+  --color-bg: #0b1020;
+  --color-bg-secondary: #121a2e;
+  --color-bg-accent: #3a366b;
+  --color-surface: #19243a;
+  --color-surface-secondary: #202f54;
+  --color-bg-contrast: #fbf9ff;
+
+  --color-border: #2d416b;
+  --color-border-soft: #5a7094;
+
+  --color-accent-light: #9c7bed;
+  --color-accent-light-soft: #b394ff;
 }
