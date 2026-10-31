@@ -1,0 +1,53 @@
+@import '@taiga-ui/styles/utils';
+
+:host {
+  display: block;
+}
+
+tui-accordion {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-soft);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+[tuiAccordion] {
+  background: var(--color-surface-secondary);
+  color: var(--color-text);
+  font-family: var(--font-title);
+  font-weight: 600;
+
+  .appearance-hover({
+    background: var(--color-surface);
+  });
+
+.appearance-focus({
+  outline: 3px solid var(--color-accent);
+  outline-offset: -3px;
+});
+}
+
+[tuiAccordion] {
+  &::before {
+    color: var(--accordion-icon-start-color, currentColor);
+    background-color: var(--accordion-icon-start-color, currentColor);
+  }
+
+  &::after {
+
+    color: var(--accordion-icon-end-color, currentColor);
+    background-color: var(--accordion-icon-end-color, currentColor);
+  }
+}
+
+[tuiAccordion][data-appearance='icon'] {
+  background: transparent;
+}
+
+tui-expand {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  font-family: var(--font-text);
+  box-shadow: none;
+}

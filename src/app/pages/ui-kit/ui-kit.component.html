@@ -111,4 +111,41 @@
     </div>
   </section>
 
+  <section class="kit-section">
+    <h2>Accordion <code>tui-accordion</code></h2>
+    <div class="samples samples-wide">
+      <div class="sample">
+        <label>Accordéon par défaut</label>
+        <app-accordion title="Accordéon">
+          Contenu de l'accordéon
+        </app-accordion>
+      </div>
+      <div class="sample">
+        <label>Ouvert par défaut</label>
+        <app-accordion title="Accordéon ouvert" [open]="true">
+          Contenu visible par défaut
+        </app-accordion>
+      </div>
+      <div class="sample">
+        <label>Icon start</label>
+        <app-accordion title="Informations" iconStart="@tui.info"
+          style="--accordion-icon-start-color: var(--color-accent)">
+          Un icon placé au début de l'en-tête.
+        </app-accordion>
+      </div>
+      <div class="sample">
+        <label>Icon end</label>
+        <app-accordion title="Paramètres" iconEnd="@tui.settings">
+          Une icône personnalisée à la fin de l'en-tête.
+        </app-accordion>
+      </div>
+      <div class="sample">
+        <label>Sans icône de fin</label>
+        <app-accordion title="Sans chevron" iconEnd="">
+          Le chevron par défaut est masqué.
+        </app-accordion>
+      </div>
+    </div>
+  </section>
+
 </main>

@@ -1,0 +1,8 @@
+<tui-accordion>
+  <button type="button" [tuiAccordion]="open" [iconStart]="iconStart" [iconEnd]="iconEnd">
+    {{ title }}
+  </button>
+  <tui-expand>
+    <ng-content />
+  </tui-expand>
+</tui-accordion>

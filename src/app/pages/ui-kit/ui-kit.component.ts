@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TuiIcon } from '@taiga-ui/core';
+import { AccordionComponent } from '../../ui/accordion';
 import { ButtonComponent } from '../../ui/button';
 
 @Component({
   selector: 'app-ui-kit',
   standalone: true,
   imports: [
+    AccordionComponent,
     ButtonComponent,
     TuiIcon,
   ],
