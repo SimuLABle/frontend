@@ -1,9 +1,9 @@
+import { TuiRoot } from '@taiga-ui/core';
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { TuiRoot } from '@taiga-ui/core';
 
 @Component({
-  imports: [RouterOutlet, TuiRoot, TuiRoot],
+  imports: [RouterOutlet, TuiRoot],
   selector: 'app-root',
   template: `
     <tui-root>
