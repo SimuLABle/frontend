@@ -1,27 +1,18 @@
 @import "./fonts.css";
 @import "tailwindcss";
+@import "./styles/taiga.css";
 
-@theme {}
+@theme {
+  /* Shadows */
+  --shadow-custom: 0 1px 2px rgb(11 16 32 / 0.15),
+    0 4px 10px rgb(11 16 32 / 0.10);
 
-html,
-body {
-  min-height: 100%;
-  margin: 0;
-}
-
-body {
-  background: var(--color-background);
-  color: var(--color-text);
-  font-family: var(--font-text);
-}
-
-:root {
-  --shadow: 0 1px 2px rgb(11 16 32 / .15), 0 4px 10px rgb(11 16 32 / .10);
-
+  /* Text */
   --color-text: #0b1020;
   --color-text-secondary: #202f54;
   --color-text-contrast: #ffffff;
 
+  /* Backgrounds */
   --color-bg: #fbf9ff;
   --color-bg-secondary: #ffffff;
   --color-bg-accent: #eee5ff;
@@ -29,14 +20,17 @@ body {
   --color-surface-secondary: #cbd8ed;
   --color-bg-contrast: #0b1020;
 
+  /* Borders */
   --color-border: #5a7094;
   --color-border-soft: #91a4c4;
 
+  /* Brand */
   --color-accent: #8052e6;
   --color-accent-soft: #9b6cff;
   --color-accent-light: #bfa7f0;
   --color-accent-light-soft: #d9c7ff;
 
+  /* Status */
   --color-success: #16a34a;
   --color-warning: #d97706;
   --color-error: #dc2626;
@@ -48,9 +42,9 @@ body {
   --font-code: "Fira Code", monospace;
 }
 
-html.dark,
-.dark {
-  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 4px 10px rgb(0 0 0 / .3);
+html.dark {
+  --shadow-custom: 0 1px 2px rgb(0 0 0 / 0.4),
+    0 4px 10px rgb(0 0 0 / 0.3);
 
   --color-text: #fbf9ff;
   --color-text-secondary: #91a4c4;
@@ -68,4 +62,18 @@ html.dark,
 
   --color-accent-light: #9c7bed;
   --color-accent-light-soft: #b394ff;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-text);
 }
