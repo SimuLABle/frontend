@@ -1,212 +1,494 @@
-<main class="ui-kit" [class.dark]="darkMode()">
-  <header class="toolbar">
-    <h1>UI Kit <small>Taiga UI</small></h1>
-    <app-button appearance="secondary" size="m" (click)="toggleDarkMode()">
-      <tui-icon [icon]="darkMode() ? '@tui.sun' : '@tui.moon'" />
-      {{ darkMode() ? 'Light' : 'Dark' }} mode
-    </app-button>
+<main class="min-h-screen w-full bg-bg text-text" [attr.tuiTheme]="darkMode() ? 'dark' : 'light'">
+  <!-- HEADER STICKY -->
+  <header class="sticky top-0 z-30 border-b border-border-soft
+           bg-bg-secondary shadow-custom">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 md:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-title text-2xl font-bold">
+            SimuLABle <span class="text-accent">UI Kit</span>
+          </h1>
+          <p class="text-sm text-text-secondary">
+            Design system et composants Taiga UI
+          </p>
+        </div>
+
+        <button class="ml-auto" tuiButton appearance="primary" type="button" iconStart="@tui.house"
+          [routerLink]="['/']">
+          Home
+        </button>
+
+        <button tuiButton appearance="secondary" type="button" [iconStart]="darkMode() ? '@tui.sun' : '@tui.moon'"
+          (click)="toggleDarkMode()">
+          {{ darkMode() ? 'Light mode' : 'Dark mode' }}
+        </button>
+      </div>
+
+      <!-- NAVIGATION -->
+      <nav class="flex gap-2 overflow-x-auto border-t border-border-soft pt-3">
+        @for (section of sections; track section.id) {
+        <button type="button" class="shrink-0 cursor-pointer rounded-lg px-3 py-2
+                   text-sm font-medium text-text-secondary
+                   transition-colors hover:bg-bg-accent hover:text-accent" (click)="scrollTo(section.id)">
+          {{ section.label }}
+        </button>
+        }
+      </nav>
+    </div>
   </header>
 
-  <section class="kit-section">
-    <h2>Button <code>tuiButton</code></h2>
-    <div class="samples">
-      <div class="sample">
-        <div class="ample-label">Size xs</div>
-        <app-button size="xs">Button</app-button>
+  <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-8 md:px-8">
+
+    <!-- COLORS -->
+    <section id="colors" class="scroll-mt-40 rounded-2xl border border-border-soft
+             bg-bg-secondary p-6 shadow-custom">
+      <h2 class="font-title text-xl font-semibold">Colors</h2>
+      <p class="mb-6 mt-2 text-sm text-text-secondary">
+        Palette de couleurs de SimuLABle, adaptée au thème actif.
+      </p>
+
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        @for (color of colors; track color.variable) {
+        <div class="overflow-hidden rounded-xl border border-border-soft">
+          <div class="h-20 border-b border-border-soft" [style.background]="'var(' + color.variable + ')'"></div>
+          <div class="p-3">
+            <p class="text-sm font-semibold">{{ color.name }}</p>
+            <code class="mt-1 block break-all font-code text-xs text-text-secondary">
+                {{ color.variable }}
+              </code>
+          </div>
+        </div>
+        }
       </div>
-      <div class="sample">
-        <div class="ample-label">Size s</div>
-        <app-button size="s">Button</app-button>
+    </section>
+
+    <!-- TYPOGRAPHY -->
+    <section id="typography" class="scroll-mt-40 rounded-2xl border border-border-soft
+             bg-bg-secondary p-6 shadow-custom">
+      <h2 class="font-title text-xl font-semibold">Typography</h2>
+      <p class="mb-6 mt-2 text-sm text-text-secondary">
+        Polices utilisées dans l'interface.
+      </p>
+
+      <div class="flex flex-col gap-6">
+        <div>
+          <span class="text-xs text-text-secondary">Sora — Title</span>
+          <h1 class="font-title text-4xl font-bold">Titre principal</h1>
+        </div>
+
+        <div>
+          <span class="text-xs text-text-secondary">Sora — Subtitle</span>
+          <h2 class="font-title text-2xl font-semibold">Titre secondaire</h2>
+        </div>
+
+        <div>
+          <span class="text-xs text-text-secondary">Syne — Body</span>
+          <p class="font-text">
+            Texte principal utilisé dans les interfaces de SimuLABle.
+          </p>
+        </div>
+
+        <div>
+          <span class="text-xs text-text-secondary">Fira Code — Code</span>
+          <pre
+            class="mt-2 overflow-x-auto rounded-lg bg-surface p-4 font-code text-sm"><code>const simulation = new Automaton();</code></pre>
+        </div>
       </div>
-      <div class="sample">
-        <div class="ample-label">Size m</div>
-        <app-button size="m">Button</app-button>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Size l</div><app-button size="l">Button</app-button>
+    </section>
+
+    <!-- BUTTONS -->
+    <section id="buttons" class="scroll-mt-40 rounded-2xl border border-border-soft
+             bg-bg-secondary p-6 shadow-custom">
+      <h2 class="font-title text-xl font-semibold">
+        Buttons <code class="text-sm text-accent">tuiButton</code>
+      </h2>
+      <p class="mb-6 mt-2 text-sm text-text-secondary">
+        Sélectionnez une variante pour afficher son code HTML.
+      </p>
+
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        @for (item of buttons; track item.id) {
+        <div class="flex min-h-32 flex-col items-center justify-center
+                   gap-4 rounded-xl border-2 p-4 transition-colors"
+          [class.border-accent]="isSelected('buttons', item.id)"
+          [class.border-border-soft]="!isSelected('buttons', item.id)">
+          <span class="font-code text-xs text-text-secondary">
+            {{ item.id }}
+          </span>
+
+          <button tuiButton type="button" [appearance]="item.appearance" [size]="item.size"
+            [disabled]="item.disabled ?? false" [iconStart]="item.iconStart ?? ''" [iconEnd]="item.iconEnd ?? ''"
+            (click)="selectExample('buttons', item.id)">
+            {{ item.label }}
+          </button>
+
+          @if (item.disabled) {
+          <button type="button" class="cursor-pointer text-xs text-accent underline"
+            (click)="selectExample('buttons', item.id)">
+            Voir le code
+          </button>
+          }
+        </div>
+        }
       </div>
 
-      <div class="sample">
-        <div class="ample-label">Primary</div>
-        <app-button appearance="primary">Primary</app-button>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Accent</div>
-        <app-button appearance="accent">Accent</app-button>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Secondary</div>
-        <app-button appearance="secondary">Secondary</app-button>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Flat</div>
-        <app-button appearance="flat">Flat</app-button>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Outline</div><app-button appearance="outline">Outline</app-button>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Disabled</div>
-        <app-button [disabled]="true">
-          Disabled
-        </app-button>
+      <ng-container [ngTemplateOutlet]="codeViewer" [ngTemplateOutletContext]="{ section: 'buttons' }" />
+    </section>
+
+    <!-- ICONS -->
+    <section id="icons" class="scroll-mt-40 rounded-2xl border border-border-soft
+             bg-bg-secondary p-6 shadow-custom">
+      <h2 class="font-title text-xl font-semibold">
+        Icons <code class="text-sm text-accent">tui-icon</code>
+      </h2>
+      <p class="mb-6 mt-2 text-sm text-text-secondary">
+        Cliquez sur une icône pour obtenir son code.
+      </p>
+
+      <div class="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-9">
+        @for (item of icons; track item.id) {
+        <button type="button" class="flex min-h-28 cursor-pointer flex-col items-center
+                   justify-center gap-3 rounded-xl border-2 bg-bg p-3
+                   transition-colors hover:border-accent" [class.border-accent]="isSelected('icons', item.id)"
+          [class.border-border-soft]="!isSelected('icons', item.id)" (click)="selectExample('icons', item.id)">
+          <tui-icon [icon]="'@tui.' + item.id" class="text-3xl text-accent" />
+          <span class="text-center text-xs text-text-secondary">
+            {{ item.label }}
+          </span>
+        </button>
+        }
       </div>
 
-      <div class="sample">
-        <div class="ample-label">Icon start</div>
-        <app-button appearance="accent">
-          <tui-icon icon="@tui.plus" />
-          Add item
-        </app-button>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Icon end</div>
-        <app-button>
-          See more
-          <tui-icon icon="@tui.chevron-down" />
-        </app-button>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Icon only</div>
-        <app-button appearance="secondary" aria-label="Settings">
-          <tui-icon icon="@tui.settings" />
-        </app-button>
-      </div>
-    </div>
-  </section>
+      <ng-container [ngTemplateOutlet]="codeViewer" [ngTemplateOutletContext]="{ section: 'icons' }" />
+    </section>
 
-  <section class="kit-section">
-    <h2>Icon <code>tui-icon</code></h2>
-    <div class="samples icon-samples">
+    <!-- BADGES -->
+    <section id="badges" class="scroll-mt-40 rounded-2xl border border-border-soft
+             bg-bg-secondary p-6 shadow-custom">
+      <h2 class="font-title text-xl font-semibold">
+        Badges <code class="text-sm text-accent">tuiBadge</code>
+      </h2>
+      <p class="mb-6 mt-2 text-sm text-text-secondary">
+        Apparences, tailles et badges avec icônes.
+      </p>
 
-      <div class="sample">
-        <div class="ample-label">Search</div>
-        <tui-icon icon="@tui.search" />
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        @for (item of badges; track item.id) {
+        <button type="button" class="flex min-h-28 cursor-pointer flex-col items-center
+                   justify-center gap-4 rounded-xl border-2 p-4
+                   transition-colors hover:border-accent" [class.border-accent]="isSelected('badges', item.id)"
+          [class.border-border-soft]="!isSelected('badges', item.id)" (click)="selectExample('badges', item.id)">
+          <span class="font-code text-xs text-text-secondary">
+            {{ item.id }}
+          </span>
+
+          <span tuiBadge [appearance]="item.appearance" [size]="item.size" [iconStart]="item.iconStart ?? ''">
+            {{ item.label }}
+          </span>
+        </button>
+        }
       </div>
 
-      <div class="sample">
-        <div class="ample-label">Plus</div>
-        <tui-icon icon="@tui.plus" />
+      <ng-container [ngTemplateOutlet]="codeViewer" [ngTemplateOutletContext]="{ section: 'badges' }" />
+    </section>
+
+    <!-- INPUTS -->
+    <section id="inputs" class="scroll-mt-40 rounded-2xl border border-border-soft
+             bg-bg-secondary p-6 shadow-custom">
+      <h2 class="font-title text-xl font-semibold">
+        Inputs <code class="text-sm text-accent">tuiInput</code>
+      </h2>
+      <p class="mb-6 mt-2 text-sm text-text-secondary">
+        Champs de saisie. Cliquez sur un champ ou sur « Voir le code ».
+      </p>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <!-- TEXT -->
+        <div class="min-w-0 rounded-xl border-2 p-4" [class.border-accent]="isSelected('inputs', 'text')"
+          [class.border-border-soft]="!isSelected('inputs', 'text')">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <span class="text-sm font-medium">Text input</span>
+            <button type="button" class="cursor-pointer text-xs text-accent underline"
+              (click)="selectExample('inputs', 'text')">
+              Voir le code
+            </button>
+          </div>
+
+          <tui-textfield>
+            <label tuiLabel>Nom du projet</label>
+            <input tuiInput [(ngModel)]="name" placeholder="Mon automate" (focus)="selectExample('inputs', 'text')" />
+          </tui-textfield>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="min-w-0 rounded-xl border-2 p-4" [class.border-accent]="isSelected('inputs', 'email')"
+          [class.border-border-soft]="!isSelected('inputs', 'email')">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <span class="text-sm font-medium">Email input</span>
+            <button type="button" class="cursor-pointer text-xs text-accent underline"
+              (click)="selectExample('inputs', 'email')">
+              Voir le code
+            </button>
+          </div>
+
+          <tui-textfield>
+            <label tuiLabel>Email</label>
+            <input tuiInput type="email" [(ngModel)]="email" placeholder="exemple@mail.com"
+              (focus)="selectExample('inputs', 'email')" />
+          </tui-textfield>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="min-w-0 rounded-xl border-2 p-4" [class.border-accent]="isSelected('inputs', 'search')"
+          [class.border-border-soft]="!isSelected('inputs', 'search')">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <span class="text-sm font-medium">Search input</span>
+            <button type="button" class="cursor-pointer text-xs text-accent underline"
+              (click)="selectExample('inputs', 'search')">
+              Voir le code
+            </button>
+          </div>
+
+          <tui-textfield iconStart="@tui.search">
+            <input tuiInput [(ngModel)]="search" placeholder="Rechercher..."
+              (focus)="selectExample('inputs', 'search')" />
+          </tui-textfield>
+        </div>
+
+        <!-- DISABLED -->
+        <div class="min-w-0 rounded-xl border-2 p-4" [class.border-accent]="isSelected('inputs', 'disabled')"
+          [class.border-border-soft]="!isSelected('inputs', 'disabled')">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <span class="text-sm font-medium">Disabled input</span>
+            <button type="button" class="cursor-pointer text-xs text-accent underline"
+              (click)="selectExample('inputs', 'disabled')">
+              Voir le code
+            </button>
+          </div>
+
+          <tui-textfield>
+            <label tuiLabel>Désactivé</label>
+            <input tuiInput disabled />
+          </tui-textfield>
+        </div>
       </div>
 
-      <div class="sample">
-        <div class="ample-label">Check</div>
-        <tui-icon icon="@tui.check" />
+      <ng-container [ngTemplateOutlet]="codeViewer" [ngTemplateOutletContext]="{ section: 'inputs' }" />
+    </section>
+
+    <!-- CONTROLS -->
+    <section id="controls" class="scroll-mt-40 rounded-2xl border border-border-soft
+             bg-bg-secondary p-6 shadow-custom">
+      <h2 class="font-title text-xl font-semibold">Form controls</h2>
+      <p class="mb-6 mt-2 text-sm text-text-secondary">
+        Checkbox et Switch.
+      </p>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-xl border-2 p-5" [class.border-accent]="isSelected('controls', 'checkbox')"
+          [class.border-border-soft]="!isSelected('controls', 'checkbox')">
+          <label class="flex items-center gap-3">
+            <input tuiCheckbox type="checkbox" [(ngModel)]="checked" (focus)="selectExample('controls', 'checkbox')"
+              (ngModelChange)="selectExample('controls', 'checkbox')" />
+            <span>Activer les notifications</span>
+          </label>
+          <button type="button" class="mt-4 cursor-pointer text-xs text-accent underline"
+            (click)="selectExample('controls', 'checkbox')">
+            Voir le code
+          </button>
+        </div>
+
+        <div class="rounded-xl border-2 p-5" [class.border-accent]="isSelected('controls', 'disabled')"
+          [class.border-border-soft]="!isSelected('controls', 'disabled')">
+          <label class="flex items-center gap-3">
+            <input tuiCheckbox type="checkbox" disabled />
+            <span class="text-text-secondary">Option indisponible</span>
+          </label>
+          <button type="button" class="mt-4 cursor-pointer text-xs text-accent underline"
+            (click)="selectExample('controls', 'disabled')">
+            Voir le code
+          </button>
+        </div>
+
+        <div class="rounded-xl border-2 p-5" [class.border-accent]="isSelected('controls', 'switch')"
+          [class.border-border-soft]="!isSelected('controls', 'switch')">
+          <label class="flex items-center gap-3">
+            <input tuiSwitch type="checkbox" [(ngModel)]="enabled" (focus)="selectExample('controls', 'switch')"
+              (ngModelChange)="selectExample('controls', 'switch')" />
+            <span>Simulation automatique</span>
+          </label>
+          <button type="button" class="mt-4 cursor-pointer text-xs text-accent underline"
+            (click)="selectExample('controls', 'switch')">
+            Voir le code
+          </button>
+        </div>
       </div>
 
-      <div class="sample">
-        <div class="ample-label">Settings</div>
-        <tui-icon icon="@tui.settings" />
+      <ng-container [ngTemplateOutlet]="codeViewer" [ngTemplateOutletContext]="{ section: 'controls' }" />
+    </section>
+
+    <!-- ACCORDION -->
+    <section id="accordion" class="scroll-mt-40 rounded-2xl border border-border-soft
+             bg-bg-secondary p-6 shadow-custom">
+      <h2 class="font-title text-xl font-semibold">
+        Accordion <code class="text-sm text-accent">tuiAccordion</code>
+      </h2>
+      <p class="mb-6 mt-2 text-sm text-text-secondary">
+        Sections repliables et contenus supplémentaires.
+      </p>
+
+      <div class="grid gap-5 lg:grid-cols-2">
+        <div class="rounded-xl border-2 p-4" [class.border-accent]="isSelected('accordion', 'basic')"
+          [class.border-border-soft]="!isSelected('accordion', 'basic')">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="text-sm font-medium">Basic</span>
+            <button type="button" class="cursor-pointer text-xs text-accent underline"
+              (click)="selectExample('accordion', 'basic')">
+              Voir le code
+            </button>
+          </div>
+
+          <tui-accordion>
+            <button tuiAccordion type="button" (click)="selectExample('accordion', 'basic')">
+              Informations
+            </button>
+            <tui-expand>
+              Contenu de l'accordéon.
+            </tui-expand>
+          </tui-accordion>
+        </div>
+
+        <div class="rounded-xl border-2 p-4" [class.border-accent]="isSelected('accordion', 'multiple')"
+          [class.border-border-soft]="!isSelected('accordion', 'multiple')">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="text-sm font-medium">Multiple items</span>
+            <button type="button" class="cursor-pointer text-xs text-accent underline"
+              (click)="selectExample('accordion', 'multiple')">
+              Voir le code
+            </button>
+          </div>
+
+          <tui-accordion>
+            <button tuiAccordion type="button" (click)="selectExample('accordion', 'multiple')">
+              Première section
+            </button>
+            <tui-expand>Premier contenu</tui-expand>
+
+            <button tuiAccordion type="button" (click)="selectExample('accordion', 'multiple')">
+              Deuxième section
+            </button>
+            <tui-expand>Deuxième contenu</tui-expand>
+          </tui-accordion>
+        </div>
       </div>
 
-      <div class="sample">
-        <div class="ample-label">Calendar</div>
-        <tui-icon icon="@tui.calendar" />
+      <ng-container [ngTemplateOutlet]="codeViewer" [ngTemplateOutletContext]="{ section: 'accordion' }" />
+    </section>
+
+    <!-- LOADERS -->
+    <section id="loaders" class="scroll-mt-40 rounded-2xl border border-border-soft
+             bg-bg-secondary p-6 shadow-custom">
+      <h2 class="font-title text-xl font-semibold">
+        Loaders <code class="text-sm text-accent">tuiLoader</code>
+      </h2>
+      <p class="mb-6 mt-2 text-sm text-text-secondary">
+        Différentes tailles d'indicateurs de chargement.
+      </p>
+
+      <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+        @for (item of examples['loaders']; track item.id) {
+        <button type="button" class="flex min-h-36 cursor-pointer flex-col items-center
+                   justify-center gap-5 rounded-xl border-2 p-4
+                   transition-colors hover:border-accent" [class.border-accent]="isSelected('loaders', item.id)"
+          [class.border-border-soft]="!isSelected('loaders', item.id)" (click)="selectExample('loaders', item.id)">
+          @switch (item.id) {
+          @case ('s') { <tui-loader size="s" /> }
+          @case ('m') { <tui-loader size="m" /> }
+          @case ('l') { <tui-loader size="l" /> }
+          @case ('xl') { <tui-loader size="xl" /> }
+          }
+
+          <span class="text-xs text-text-secondary">
+            {{ item.label }}
+          </span>
+        </button>
+        }
       </div>
 
-      <div class="sample">
-        <div class="ample-label">Chevron down</div>
-        <tui-icon icon="@tui.chevron-down" />
+      <div class="mt-6 flex flex-wrap items-center gap-4">
+        <button tuiButton appearance="secondary" type="button" (click)="toggleLoading()">
+          Toggle loading
+        </button>
+
+        @if (loading()) {
+        <tui-loader size="m" />
+        <span>Simulation en cours...</span>
+        }
       </div>
 
-    </div>
-  </section>
+      <ng-container [ngTemplateOutlet]="codeViewer" [ngTemplateOutletContext]="{ section: 'loaders' }" />
+    </section>
 
-  <section class="kit-section">
-    <h2>Badge <code>tuiBadge</code></h2>
-    <div class="samples">
-      <div class="sample">
-        <div class="ample-label">Size s</div>
-        <app-badge size="s">Badge</app-badge>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Size m</div>
-        <app-badge size="m">Badge</app-badge>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Size l</div>
-        <app-badge size="l">Badge</app-badge>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Size xl</div>
-        <app-badge size="xl">Badge</app-badge>
-      </div>
+    <!-- NOTIFICATIONS -->
+    <section id="notifications" class="scroll-mt-40 rounded-2xl border border-border-soft
+             bg-bg-secondary p-6 shadow-custom">
+      <h2 class="font-title text-xl font-semibold">
+        Notifications <code class="text-sm text-accent">tuiNotification</code>
+      </h2>
+      <p class="mb-6 mt-2 text-sm text-text-secondary">
+        Messages d'information, de succès et d'erreur.
+      </p>
 
-      <div class="sample">
-        <div class="ample-label">Primary</div>
-        <app-badge appearance="primary">Primary</app-badge>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Accent</div>
-        <app-badge appearance="accent">Accent</app-badge>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Positive</div>
-        <app-badge appearance="positive">Success</app-badge>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Negative</div>
-        <app-badge appearance="negative">Error</app-badge>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Warning</div>
-        <app-badge appearance="warning">Warning</app-badge>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Neutral</div>
-        <app-badge appearance="neutral">Neutral</app-badge>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Info</div>
-        <app-badge appearance="info">Info</app-badge>
+      <div class="grid gap-4 lg:grid-cols-2">
+        @for (item of examples['notifications']; track item.id) {
+        <button type="button" class="min-w-0 cursor-pointer rounded-xl border-2 p-3 text-left
+                   transition-colors hover:border-accent" [class.border-accent]="isSelected('notifications', item.id)"
+          [class.border-border-soft]="!isSelected('notifications', item.id)"
+          (click)="selectExample('notifications', item.id)">
+          <div tuiNotification [appearance]="item.id">
+            @switch (item.id) {
+            @case ('positive') { Simulation terminée avec succès. }
+            @case ('negative') { Une erreur est survenue. }
+            @case ('warning') { Certains paramètres sont manquants. }
+            @case ('info') { Votre projet a été sauvegardé. }
+            }
+          </div>
+        </button>
+        }
       </div>
 
-      <div class="sample">
-        <div class="ample-label">Icon start</div>
-        <app-badge appearance="accent" iconStart="@tui.box">Colis</app-badge>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Icon end</div>
-        <app-badge iconEnd="@tui.check">Validé</app-badge>
-      </div>
-    </div>
-  </section>
+      <ng-container [ngTemplateOutlet]="codeViewer" [ngTemplateOutletContext]="{ section: 'notifications' }" />
+    </section>
 
-  <section class="kit-section">
-    <h2>Accordion <code>tui-accordion</code></h2>
-    <div class="samples samples-wide">
-      <div class="sample">
-        <div class="ample-label">Accordéon par défaut</div>
-        <app-accordion title="Accordéon">
-          Contenu de l'accordéon
-        </app-accordion>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Ouvert par défaut</div>
-        <app-accordion title="Accordéon ouvert" [open]="true">
-          Contenu visible par défaut
-        </app-accordion>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Icon start</div>
-        <app-accordion title="Informations" iconStart="@tui.info"
-          style="--accordion-icon-start-color: var(--color-accent)">
-          Un icon placé au début de l'en-tête.
-        </app-accordion>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Icon end</div>
-        <app-accordion title="Paramètres" iconEnd="@tui.settings">
-          Une icône personnalisée à la fin de l'en-tête.
-        </app-accordion>
-      </div>
-      <div class="sample">
-        <div class="ample-label">Sans icône de fin</div>
-        <app-accordion title="Sans chevron" iconEnd="">
-          Le chevron par défaut est masqué.
-        </app-accordion>
-      </div>
-    </div>
-  </section>
-
+    <footer class="py-6 text-center text-sm text-text-secondary">
+      SimuLABle — UI Kit interne
+    </footer>
+  </div>
 </main>
+
+<!-- VISIONNEUSE DE CODE COMMUNE À TOUTES LES SECTIONS -->
+<ng-template #codeViewer let-section="section">
+  @if (getExample(section); as example) {
+  <div class="mt-8 overflow-hidden rounded-xl border border-border-soft">
+    <div class="flex flex-wrap items-center justify-between gap-3
+               border-b border-border-soft bg-surface px-4 py-3">
+      <div class="flex flex-col gap-1">
+        <span class="text-xs font-medium text-text-secondary">
+          HTML — Utilisation
+        </span>
+        <span class="font-title text-sm font-semibold">
+          {{ example.label }}
+        </span>
+      </div>
+
+      <button tuiButton type="button" size="s" appearance="secondary"
+        [iconStart]="copiedCode() === example.code ? '@tui.check' : '@tui.copy'" (click)="copyCode(example.code)">
+        {{ copiedCode() === example.code ? 'Copié' : 'Copier' }}
+      </button>
+    </div>
+
+    <pre
+      class="overflow-x-auto bg-bg p-4 text-sm leading-6 text-text"><code class="font-code">{{ example.code }}</code></pre>
+  </div>
+  }
+</ng-template>

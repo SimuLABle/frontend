@@ -12,11 +12,10 @@ export const routes: Routes = [
         path: '',
         component: HomePage
       },
-      {
-        path: 'ui-kit',
-        component: UiKitComponent
-      },
     ],
-
-  }
+  },
+  {
+    path: 'ui-kit',
+    component: UiKitComponent
+  },
 ];
