@@ -1,0 +1,43 @@
+:root,
+[tuiTheme="light"],
+[tuiTheme="dark"] {
+  /* Typography */
+  --tui-typography-family-display: var(--font-title);
+  --tui-typography-family-text: var(--font-text);
+
+  /* Primary */
+  --tui-background-accent-1: var(--color-accent);
+  --tui-background-accent-1-hover: var(--color-accent-soft);
+  --tui-background-accent-1-pressed: var(--color-accent-light);
+  --tui-text-primary-on-accent-1: #ffffff;
+
+  /* Accent */
+  --tui-background-accent-2: var(--color-accent-soft);
+  --tui-background-accent-2-hover: var(--color-accent);
+  --tui-background-accent-2-pressed: var(--color-accent-light);
+  --tui-text-primary-on-accent-2: #ffffff;
+
+  /* Backgrounds */
+  --tui-background-base: var(--color-bg);
+  --tui-background-base-alt: var(--color-bg-secondary);
+  --tui-background-neutral-1: var(--color-surface);
+  --tui-background-neutral-2: var(--color-surface-secondary);
+
+  /* Text */
+  --tui-text-primary: var(--color-text);
+  --tui-text-secondary: var(--color-text-secondary);
+
+  /* Status */
+  --tui-status-positive: var(--color-success);
+  --tui-status-negative: var(--color-error);
+
+  /* Borders */
+  --tui-border-normal: var(--color-border-soft);
+  --tui-border-focus: var(--color-accent);
+
+  /* Radius */
+  --tui-radius-xs: 0.25rem;
+  --tui-radius-s: 0.5rem;
+  --tui-radius-m: 0.75rem;
+  --tui-radius-l: 1rem;
+}
