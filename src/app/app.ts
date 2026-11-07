@@ -11,6 +11,6 @@ import { RouterOutlet } from '@angular/router';
     </tui-root>
   `,
 })
-export class App {
+export class AppComponent {
   protected readonly title = signal('frontend');
 }

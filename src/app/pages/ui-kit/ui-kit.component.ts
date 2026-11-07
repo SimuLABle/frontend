@@ -5,7 +5,7 @@ import { TuiButton, TuiCheckbox, TuiExpand, TuiIcon, TuiInput, TuiLoader, TuiNot
 import { TuiAccordion, TuiBadge, TuiSwitch } from '@taiga-ui/kit';
 import { RouterLink } from '@angular/router';
 
-type CodeExample = {
+interface CodeExample {
   id: string;
   label: string;
   code: string;

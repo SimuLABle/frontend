@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { App } from './app';
+import { AppComponent } from './app';
 
 describe('App', () => {
   it('should create the app', async () => {
     await TestBed.configureTestingModule({
-      imports: [App],
+      imports: [AppComponent],
     }).compileComponents();
 
-    expect(App).toBeTruthy();
+    expect(AppComponent).toBeTruthy();
   });
 });

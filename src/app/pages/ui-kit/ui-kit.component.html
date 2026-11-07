@@ -215,8 +215,8 @@
           </div>
 
           <tui-textfield>
-            <label tuiLabel>Nom du projet</label>
-            <input tuiInput [(ngModel)]="name" placeholder="Mon automate" (focus)="selectExample('inputs', 'text')" />
+            <label for="name" tuiLabel>Nom du projet</label>
+            <input id="name" tuiInput [(ngModel)]="name" placeholder="Mon automate" (focus)="selectExample('inputs', 'text')" />
           </tui-textfield>
         </div>
 
@@ -232,8 +232,8 @@
           </div>
 
           <tui-textfield>
-            <label tuiLabel>Email</label>
-            <input tuiInput type="email" [(ngModel)]="email" placeholder="exemple@mail.com"
+            <label for="email" tuiLabel>Email</label>
+            <input id="email" tuiInput type="email" [(ngModel)]="email" placeholder="exemple@mail.com"
               (focus)="selectExample('inputs', 'email')" />
           </tui-textfield>
         </div>
@@ -267,8 +267,8 @@
           </div>
 
           <tui-textfield>
-            <label tuiLabel>Désactivé</label>
-            <input tuiInput disabled />
+            <label for="disabled" tuiLabel>Désactivé</label>
+            <input id="disabled" tuiInput disabled />
           </tui-textfield>
         </div>
       </div>
