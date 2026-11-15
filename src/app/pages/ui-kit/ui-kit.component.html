@@ -13,14 +13,14 @@
           </p>
         </div>
 
-        <button class="ml-auto" tuiButton appearance="primary" type="button" iconStart="@tui.house"
+        <button class="ml-auto" tuiButton appearance="primary" size="s" type="button" iconStart="@tui.house"
           [routerLink]="['/']">
           Home
         </button>
 
-        <button tuiButton appearance="secondary" type="button" [iconStart]="darkMode() ? '@tui.sun' : '@tui.moon'"
-          (click)="toggleDarkMode()">
-          {{ darkMode() ? 'Light mode' : 'Dark mode' }}
+        <button tuiButton appearance="primary" size="s" type="button"
+          [iconStart]="theme.darkMode() ? '@tui.sun' : '@tui.moon'" (click)="theme.toggle()">
+          {{ theme.darkMode() ? 'Light mode' : 'Dark mode' }}
         </button>
       </div>
 
@@ -216,7 +216,8 @@
 
           <tui-textfield>
             <label for="name" tuiLabel>Nom du projet</label>
-            <input id="name" tuiInput [(ngModel)]="name" placeholder="Mon automate" (focus)="selectExample('inputs', 'text')" />
+            <input id="name" tuiInput [(ngModel)]="name" placeholder="Mon automate"
+              (focus)="selectExample('inputs', 'text')" />
           </tui-textfield>
         </div>
 

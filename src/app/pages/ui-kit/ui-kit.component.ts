@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { TuiButton, TuiCheckbox, TuiExpand, TuiIcon, TuiInput, TuiLoader, TuiNotification } from '@taiga-ui/core';
 import { TuiAccordion, TuiBadge, TuiSwitch } from '@taiga-ui/kit';
 import { RouterLink } from '@angular/router';
+import { ThemeService } from '../../shared/services/theme.service';
 
 interface CodeExample {
   id: string;
@@ -48,6 +49,7 @@ type BadgeExample = CodeExample & {
 })
 export class UiKitComponent {
   private readonly document = inject(DOCUMENT);
+  private readonly theme = inject(ThemeService);
 
   readonly darkMode = signal(
     this.document.documentElement.classList.contains('dark')
