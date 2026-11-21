@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TuiButton } from '@taiga-ui/core';
+import { ThemeService } from '../../shared/services/theme.service';
 
 @Component({
   selector: 'app-home-page',
@@ -53,6 +54,8 @@ import { TuiButton } from '@taiga-ui/core';
           class="absolute inset-[14%] -z-10 rounded-full bg-accent-light-soft/50 blur-3xl"
         ></div>
 
+        <!-- TODO: Change with higher resolution images -->
+
         <img
           src="images/home/hero-simulation-blue.png"
           alt=""
@@ -60,13 +63,19 @@ import { TuiButton } from '@taiga-ui/core';
                 -rotate-8 rounded-xl border-2 border-bg-secondary object-cover shadow-custom"
         />
 
-        <img
-          src="images/home/hero-simulation-main.png"
-          alt=""
+        <div
           class="absolute top-[3%] left-[18%] z-20 aspect-[4/3] w-[43%]
-                -rotate-4 rounded-xl border-2 border-bg-secondary object-cover shadow-custom"
-        />
-
+                -rotate-4 overflow-hidden rounded-xl border-2 border-bg-secondary shadow-custom"
+        >
+          <img
+            [src]="darkMode()
+              ? 'images/home/hero-simulation-main-dark.png'
+              : 'images/home/hero-simulation-main-light.png'"
+            alt=""
+            class="block h-full w-full scale-[1.05] object-cover"
+          />
+        </div>
+        
         <img
           src="images/home/hero-simulation-grid.png"
           alt=""
@@ -150,4 +159,6 @@ import { TuiButton } from '@taiga-ui/core';
   </section>
   `,
 })
-export class HomePage { }
+export class HomePage {
+  protected readonly darkMode = inject(ThemeService).darkMode;
+}
