@@ -1,0 +1,55 @@
+name: CI
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: ["**"]
+    paths: &paths
+      - "angular.json"
+      - "package*.json"
+      - "tsconfig*.json"
+      - "public/**"
+      - "src/**"
+      - ".github/workflows/frontend-ci.yml"
+  pull_request:
+    branches: [ main, develop ]
+    paths: *paths
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --prefix=frontend
+      - run: npm run lint --prefix=frontend
+      - run: npm run build --prefix=frontend
+
+  test:
+    if: >-
+      github.event_name == 'pull_request' ||
+      github.ref_name == 'develop' ||
+      startsWith(github.ref_name, 'release/') ||
+      startsWith(github.ref_name, 'hotfix/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --prefix=frontend
+      - run: npm run test --prefix=frontend -- --watch=false
