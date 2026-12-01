@@ -1,0 +1,53 @@
+# Default
+*                 text=auto
+
+# Code
+*.js              text
+*.mjs             text
+*.cjs             text
+*.jsx             text
+*.ts              text
+*.tsx             text
+*.json            text
+*.css             text diff=css
+*.html            text diff=html
+
+package.json      text eol=lf
+package-lock.json text eol=lf -diff
+yarn.lock         text -diff
+pnpm-lock.yaml    text eol=lf -diff
+
+# Misc
+*.*rc             text
+.editorconfig     text
+
+tsconfig.json     linguist-language=JSON-with-Comments
+.vscode/*.json    linguist-language=JSON-with-Comments
+
+Justfile          text eol=lf
+Dockerfile        text
+
+*.yml             text
+*.yaml            text
+
+# Docs
+*.md              text diff=markdown
+*.txt             text
+LICENSE           text
+README*           text
+
+# Assets
+*.png             binary
+*.jpg             binary
+*.jpeg            binary
+*.gif             binary
+*.ico             binary
+*.webp            binary
+*.svg             text
+
+*.zip             binary
+*.tar.gz          binary
+
+# Git
+.gitattributes    export-ignore
+.gitignore        export-ignore
