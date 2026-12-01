@@ -16,7 +16,7 @@ on:
       - "tsconfig*.json"
       - "public/**"
       - "src/**"
-      - ".github/workflows/frontend-ci.yml"
+      - ".github/workflows/ci.yml"
   pull_request:
     branches: [ main, develop ]
     paths: *paths
@@ -26,15 +26,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-
       - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - run: npm ci --prefix=frontend
-      - run: npm run lint --prefix=frontend
-      - run: npm run build --prefix=frontend
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
 
   test:
     if: >-
@@ -45,11 +44,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-
       - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - run: npm ci --prefix=frontend
-      - run: npm run test --prefix=frontend -- --watch=false
+
+      - run: npm ci
+      - run: npm run test -- --watch=false
