@@ -1,3 +1,8 @@
+alias n := npm
+npm +COMMAND='help':
+    npm {{ COMMAND }}
+
+alias r := run
 run *COMMAND:
     npm run {{ COMMAND }}
 
