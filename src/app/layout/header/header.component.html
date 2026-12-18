@@ -1,5 +1,6 @@
-<header class="border-b border-border-soft bg-bg-secondary text-text">
+<header class="relative z-30 border-b border-border-soft bg-bg-secondary text-text">
   <div class="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6 xl:px-10">
+
     <a routerLink="/" aria-label="SimuLABle, accueil" class="inline-flex shrink-0 items-center">
       <img [src]="theme.darkMode() ? 'logos/simulable-dark.svg' : 'logos/simulable-light.svg'" alt=""
         class="h-7 w-auto sm:h-8" />
@@ -7,6 +8,7 @@
 
     <nav aria-label="Navigation principale"
       class="relative flex w-full flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold sm:w-auto">
+
       <a routerLink="/" routerLinkActive="underline decoration-accent decoration-2 underline-offset-4"
         [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
         Accueil
@@ -28,39 +30,109 @@
         <div
           class="absolute right-0 z-10 mt-2 grid w-44 gap-1 rounded-xl border border-border-soft bg-bg-secondary p-2 shadow-custom sm:right-auto sm:left-0">
 
-          <!-- TODO: Changer suivnat le besoin -->
           <a routerLink="/code" class="rounded-lg px-3 py-2 hover:bg-bg-accent" (click)="moreMenu.open = false">
             Éditeur en ligne
           </a>
 
-          <!-- TODO: Changer suivnat le besoin. -->
           <a routerLink="/docs" class="rounded-lg px-3 py-2 hover:bg-bg-accent" (click)="moreMenu.open = false">
             Documentation
           </a>
 
-          <!-- TODO: Réserver ce lien aux administrateurs. -->
-          <a routerLink="/ui-kit" class="rounded-lg px-3 py-2 hover:bg-bg-accent" (click)="moreMenu.open = false">
-            UI Kit
-          </a>
         </div>
       </details>
+
     </nav>
 
     <div class="flex w-full flex-wrap items-center gap-2 xl:ml-auto xl:w-auto">
+
       <tui-textfield iconStart="@tui.search" tuiTextfieldSize="s"
         class="w-full [--tui-text-tertiary:var(--color-text-secondary)] sm:w-64 xl:w-72">
         <input tuiInput aria-label="Rechercher sur SimuLABle" placeholder="Rechercher…" />
       </tui-textfield>
 
-      <!-- TODO: Gérer l'affichage du bouton de connexion / déconnexion en fonction de l'état de l'utilisateur -->
+      @if (devToolsEnabled) {
+      <details #devMenu class="relative">
+        <summary aria-label="Outils de développement" title="Outils de développement"
+          class="flex size-9 cursor-pointer list-none items-center justify-center rounded-lg border border-border-soft text-accent transition-colors hover:bg-bg-accent [&::-webkit-details-marker]:hidden">
 
-      <a routerLink="/login" tuiButton appearance="secondary" size="s">
-        Connexion
-      </a>
+          <tui-icon icon="@tui.wrench" aria-hidden="true" />
+        </summary>
 
-      <a tuiButton appearance="primary" size="s" routerLink="/register">
-        S’inscrire
-      </a>
+        <nav aria-label="Outils de développement"
+          class="absolute right-0 z-20 mt-2 grid w-60 gap-1 rounded-xl border border-border-soft bg-bg-secondary p-2 shadow-custom">
+
+          <p class="px-3 py-2 text-xs font-semibold text-text-secondary">
+            Outils de développement
+          </p>
+
+          <a routerLink="/devtools/ui-kit"
+            class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium hover:bg-bg-accent"
+            (click)="devMenu.open = false">
+            <tui-icon icon="@tui.layout-grid" aria-hidden="true" />
+            UI Kit
+          </a>
+
+          <a routerLink="/devtools/session"
+            class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium hover:bg-bg-accent"
+            (click)="devMenu.open = false">
+            <tui-icon icon="@tui.fingerprint" aria-hidden="true" />
+            Inspecteur de session
+          </a>
+
+          <div class="my-1 border-t border-border-soft"></div>
+
+          <button type="button" role="switch" aria-label="Mode sombre" [attr.aria-checked]="theme.darkMode()"
+            (click)="theme.toggle()"
+            class="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium hover:bg-bg-accent">
+
+            <tui-icon [icon]="theme.darkMode() ? '@tui.moon' : '@tui.sun'" aria-hidden="true" />
+
+            <span>Mode sombre</span>
+
+            <span aria-hidden="true" class="relative ml-auto h-5 w-9 shrink-0 rounded-full transition-colors"
+              [class.bg-accent]="theme.darkMode()" [class.bg-border-soft]="!theme.darkMode()">
+
+              <span class="absolute left-0.5 top-0.5 size-4 rounded-full bg-white shadow-sm transition-transform"
+                [class.translate-x-4]="theme.darkMode()">
+              </span>
+
+            </span>
+          </button>
+
+        </nav>
+      </details>
+      }
+
+      <div class="relative flex items-center gap-3 border-l border-border-soft pl-4">
+        @if (session(); as auth) {
+        <span class="text-sm font-semibold text-text">
+          {{ auth.user.name }}
+        </span>
+
+        <button tuiButton appearance="secondary" size="s" type="button" [disabled]="loggingOut()"
+          [attr.aria-busy]="loggingOut()" (click)="logout()">
+          {{ loggingOut() ? 'Déconnexion...' : 'Déconnexion' }}
+        </button>
+
+        @if (logoutError(); as message) {
+        <div role="alert"
+          class="absolute right-0 top-full z-30 mt-3 flex w-64 max-w-[calc(100vw-2rem)] items-start gap-2 rounded-xl border border-border-soft bg-bg-secondary p-3 text-sm text-error shadow-custom">
+          <tui-icon icon="@tui.circle-alert" class="shrink-0" aria-hidden="true" />
+
+          <p>{{ message }}</p>
+        </div>
+        }
+        } @else {
+        <a tuiButton appearance="secondary" size="s" routerLink="/login">
+          Connexion
+        </a>
+
+        <a tuiButton appearance="primary" size="s" routerLink="/register">
+          Inscription
+        </a>
+        }
+      </div>
+
     </div>
   </div>
 </header>
