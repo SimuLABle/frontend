@@ -1,0 +1,102 @@
+<section aria-labelledby="inspector-title" class="mx-auto max-w-5xl px-5 py-8">
+
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-accent">
+        DevTools
+      </p>
+
+      <h1 id="inspector-title" class="mt-1 font-title text-3xl font-bold text-text">
+        Inspecteur de session
+      </h1>
+
+      <p class="mt-2 text-sm text-text-secondary">
+        Inspection de l'état d'authentification de l'application.
+      </p>
+    </div>
+
+    <button tuiButton appearance="secondary" size="m" type="button"
+      iconStart="@tui.refresh-cw"
+      [disabled]="loading()"
+      (click)="refresh()">
+
+      {{ loading() ? 'Actualisation...' : 'Actualiser' }}
+    </button>
+  </div>
+
+  <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+    <div class="rounded-xl border border-border-soft bg-bg-secondary p-4">
+      <p class="text-sm text-text-secondary">Authentification</p>
+
+      <p class="mt-2 font-semibold"
+        [class.text-green-600]="isAuthenticated()"
+        [class.text-text-secondary]="!isAuthenticated()">
+
+        {{ isAuthenticated() ? 'Connecté' : 'Non connecté' }}
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-border-soft bg-bg-secondary p-4">
+      <p class="text-sm text-text-secondary">Utilisateur</p>
+
+      <p class="mt-2 break-all font-semibold text-text">
+        {{ sessionData()?.user?.name ?? '—' }}
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-border-soft bg-bg-secondary p-4">
+      <p class="text-sm text-text-secondary">Rôle</p>
+
+      <p class="mt-2 font-mono font-semibold text-accent">
+        {{ sessionData()?.user?.role ?? '—' }}
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-border-soft bg-bg-secondary p-4">
+      <p class="text-sm text-text-secondary">Email vérifié</p>
+
+      <p class="mt-2 font-semibold text-text">
+        @if (sessionData(); as data) {
+          {{ data.user.emailVerified ? 'Oui' : 'Non' }}
+        } @else {
+          —
+        }
+      </p>
+    </div>
+
+  </div>
+
+  @if (errorMessage()) {
+    <p role="alert" class="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-500">
+      {{ errorMessage() }}
+    </p>
+  }
+
+  <div class="mt-6 overflow-hidden rounded-xl border border-border-soft bg-bg-secondary">
+
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-soft px-4 py-3">
+      <div class="flex items-center gap-2">
+        <tui-icon icon="@tui.braces" class="text-accent" aria-hidden="true" />
+
+        <h2 class="font-semibold text-text">
+          Données de session
+        </h2>
+      </div>
+
+      <code class="text-xs text-text-secondary">
+        GET /api/auth/get-session
+      </code>
+    </div>
+
+    <pre class="overflow-x-auto bg-bg p-5 font-mono text-sm leading-relaxed text-text">{{ sessionData() | json }}</pre>
+
+  </div>
+
+  @if (lastRefresh()) {
+    <p class="mt-3 text-xs text-text-secondary" aria-live="polite">
+      Dernière actualisation : {{ lastRefresh() }}
+    </p>
+  }
+
+</section>

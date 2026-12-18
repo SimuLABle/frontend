@@ -1,4 +1,4 @@
-<main class="min-h-screen w-full bg-bg text-text" [attr.tuiTheme]="darkMode() ? 'dark' : 'light'">
+<main class="min-h-screen w-full bg-bg text-text">
   <!-- HEADER STICKY -->
   <header class="sticky top-0 z-30 border-b border-border-soft
            bg-bg-secondary shadow-custom">
@@ -16,11 +16,6 @@
         <button class="ml-auto" tuiButton appearance="primary" size="s" type="button" iconStart="@tui.house"
           [routerLink]="['/']">
           Home
-        </button>
-
-        <button tuiButton appearance="primary" size="s" type="button"
-          [iconStart]="theme.darkMode() ? '@tui.sun' : '@tui.moon'" (click)="theme.toggle()">
-          {{ theme.darkMode() ? 'Light mode' : 'Dark mode' }}
         </button>
       </div>
 

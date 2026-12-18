@@ -17,15 +17,18 @@ on:
       - "public/**"
       - "src/**"
       - ".github/workflows/ci.yml"
+
   pull_request:
-    branches: [ main, develop ]
+    branches: [main, develop]
     paths: *paths
 
 jobs:
   check:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v7
+
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -41,13 +44,80 @@ jobs:
       github.ref_name == 'develop' ||
       startsWith(github.ref_name, 'release/') ||
       startsWith(github.ref_name, 'hotfix/')
+
     runs-on: ubuntu-latest
+
+    outputs:
+      coverage: ${{ steps.coverage.outputs.percent }}
+
     steps:
       - uses: actions/checkout@v7
+
       - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
 
       - run: npm ci
-      - run: npm run test -- --watch=false
+      - run: npm run test:coverage
+
+      - name: Extract coverage
+        id: coverage
+        run: |
+          COVERAGE=$(node -p "require('./coverage/frontend/coverage-summary.json').total.lines.pct")
+          echo "percent=$COVERAGE" >> "$GITHUB_OUTPUT"
+          echo "Frontend line coverage: $COVERAGE%" >> "$GITHUB_STEP_SUMMARY"
+
+  coverage-badge:
+    if: >-
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/develop'
+
+    needs: [check, test]
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Publish coverage badge
+        env:
+          COVERAGE: ${{ needs.test.outputs.coverage }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin coverage-badge > /dev/null; then
+            git fetch origin coverage-badge
+            git switch -c coverage-badge FETCH_HEAD
+          else
+            git switch --orphan coverage-badge
+          fi
+
+          WHOLE=${COVERAGE%.*}
+
+          if [ "$WHOLE" -ge 90 ]; then
+            COLOR="brightgreen"
+          elif [ "$WHOLE" -ge 80 ]; then
+            COLOR="green"
+          elif [ "$WHOLE" -ge 70 ]; then
+            COLOR="yellowgreen"
+          elif [ "$WHOLE" -ge 50 ]; then
+            COLOR="yellow"
+          else
+            COLOR="red"
+          fi
+
+          printf '{"schemaVersion":1,"label":"coverage","message":"%s%%","color":"%s"}\n' \
+            "$COVERAGE" "$COLOR" > coverage.json
+
+          git add coverage.json
+
+          if git diff --cached --quiet; then
+            echo "Coverage badge is already up to date."
+          else
+            git commit -m "chore: update coverage badge"
+            git push origin HEAD:coverage-badge
+          fi
