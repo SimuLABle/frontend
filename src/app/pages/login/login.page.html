@@ -1,0 +1,101 @@
+<section aria-labelledby="login-title"
+  class="flex min-h-[70vh] items-center justify-center bg-bg px-5 py-12">
+
+  <div class="w-full max-w-md rounded-2xl border border-border-soft bg-bg-secondary p-6 shadow-custom sm:p-8">
+
+    <h1 id="login-title" class="font-title text-3xl font-bold text-text">
+      Connexion
+    </h1>
+
+    <p class="mt-2 text-text-secondary">
+      Connectez-vous à votre compte SimuLABle.
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="mt-8 flex flex-col gap-5">
+
+      <div class="flex flex-col gap-2">
+        <label for="identifier" class="font-medium text-text">
+          Adresse email ou nom d'utilisateur
+        </label>
+
+        <input
+          id="identifier"
+          type="text"
+          formControlName="identifier"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          placeholder="Votre email ou nom d'utilisateur"
+          required
+          [attr.aria-invalid]="form.controls.identifier.touched && form.controls.identifier.invalid"
+          [attr.aria-describedby]="form.controls.identifier.touched && form.controls.identifier.invalid ? 'identifier-error' : null"
+          class="w-full rounded-lg border border-border-soft bg-bg px-4 py-3 text-text outline-none focus:border-accent"
+        />
+
+        @if (form.controls.identifier.touched && form.controls.identifier.invalid) {
+          <p id="identifier-error" class="text-sm text-red-600">
+            Veuillez renseigner votre email ou nom d'utilisateur.
+          </p>
+        }
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="password" class="font-medium text-text">
+          Mot de passe
+        </label>
+
+        <div class="relative">
+          <input
+            id="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            formControlName="password"
+            autocomplete="current-password"
+            placeholder="Votre mot de passe"
+            required
+            [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+            [attr.aria-describedby]="form.controls.password.touched && form.controls.password.invalid ? 'password-error' : null"
+            class="w-full rounded-lg border border-border-soft bg-bg py-3 pl-4 pr-12 text-text outline-none focus:border-accent"
+          />
+
+          <button
+            type="button"
+            (click)="showPassword.set(!showPassword())"
+            [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+            aria-controls="password"
+            class="absolute inset-y-0 right-0 flex cursor-pointer items-center justify-center px-3 text-text-secondary hover:text-text"
+          >
+            <tui-icon
+              [icon]="showPassword() ? '@tui.eye-off' : '@tui.eye'"
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+
+        @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+          <p id="password-error" class="text-sm text-red-600">
+            Le mot de passe est obligatoire.
+          </p>
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <p role="alert" class="text-sm text-red-600">
+          {{ errorMessage() }}
+        </p>
+      }
+
+      <button tuiButton appearance="primary" type="submit" size="l" [disabled]="loading()">
+        {{ loading() ? 'Connexion...' : 'Se connecter' }}
+      </button>
+
+    </form>
+
+    <p class="mt-6 text-center text-sm text-text-secondary">
+      Pas encore de compte ?
+      <a routerLink="/register" class="font-semibold text-accent hover:underline">
+        S'inscrire
+      </a>
+    </p>
+
+  </div>
+</section>

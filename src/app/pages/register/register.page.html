@@ -1,0 +1,215 @@
+<section aria-labelledby="register-title"
+  class="flex items-start justify-center bg-bg px-5 pt-2 pb-6">
+
+  <div class="w-full max-w-md rounded-2xl border border-border-soft bg-bg-secondary p-5 shadow-custom sm:p-6">
+
+    <h1 id="register-title" class="font-title text-3xl font-bold text-text">
+      Inscription
+    </h1>
+
+    <p class="mt-1 text-text-secondary">
+      Créez votre compte SimuLABle.
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="mt-6 flex flex-col gap-4">
+
+      <div class="flex flex-col gap-1.5">
+        <label for="name" class="font-medium text-text">
+          Nom d'affichage
+        </label>
+
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          autocomplete="nickname"
+          placeholder="Votre nom d'affichage"
+          required
+          [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
+          [attr.aria-describedby]="form.controls.name.touched && form.controls.name.invalid ? 'name-error' : null"
+          class="w-full rounded-lg border border-border-soft bg-bg px-4 py-3 text-text outline-none focus:border-accent"
+        />
+
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <p id="name-error" class="text-sm text-red-500">
+            Le nom d'affichage est obligatoire.
+          </p>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="username" class="font-medium text-text">
+          Nom d'utilisateur
+        </label>
+
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          placeholder="Votre identifiant unique"
+          required
+          [attr.aria-invalid]="(form.controls.username.touched || form.controls.username.dirty) && form.controls.username.invalid"
+          aria-describedby="username-status"
+          class="w-full rounded-lg border border-border-soft bg-bg px-4 py-3 text-text outline-none focus:border-accent"
+        />
+
+        <div id="username-status" aria-live="polite" class="empty:hidden">
+          @if (form.controls.username.pending) {
+            <p class="text-sm text-text-secondary">
+              Vérification de la disponibilité...
+            </p>
+          } @else if (form.controls.username.valid) {
+            <p class="flex items-center gap-1 text-sm text-green-500">
+              <tui-icon icon="@tui.check" aria-hidden="true" />
+              Ce nom d'utilisateur est disponible.
+            </p>
+          } @else if (form.controls.username.touched || form.controls.username.dirty) {
+            <p class="text-sm text-red-500">
+              @if (form.controls.username.hasError('required')) {
+                Le nom d'utilisateur est obligatoire.
+              } @else if (form.controls.username.hasError('pattern')) {
+                Utilisez uniquement des lettres sans accent, des chiffres, des points (.) ou des tirets bas (_).
+              } @else if (form.controls.username.hasError('minlength')) {
+                3 caractères minimum.
+              } @else if (form.controls.username.hasError('maxlength')) {
+                30 caractères maximum.
+              } @else if (form.controls.username.hasError('usernameTaken')) {
+                Ce nom d'utilisateur est déjà utilisé.
+              } @else if (form.controls.username.hasError('usernameCheckFailed')) {
+                Impossible de vérifier la disponibilité.
+              }
+            </p>
+          }
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="email" class="font-medium text-text">
+          Adresse email
+        </label>
+
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          placeholder="exemple@email.com"
+          required
+          [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+          [attr.aria-describedby]="form.controls.email.touched && form.controls.email.invalid ? 'email-error' : null"
+          class="w-full rounded-lg border border-border-soft bg-bg px-4 py-3 text-text outline-none focus:border-accent"
+        />
+
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <p id="email-error" class="text-sm text-red-500">
+            @if (form.controls.email.hasError('required')) {
+              L'adresse email est obligatoire.
+            } @else {
+              Saisissez une adresse email valide.
+            }
+          </p>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="password" class="font-medium text-text">
+          Mot de passe
+        </label>
+
+        <div class="relative">
+          <input
+            id="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            formControlName="password"
+            autocomplete="new-password"
+            placeholder="8 caractères minimum"
+            required
+            [attr.aria-invalid]="(form.controls.password.touched || form.controls.password.dirty) && form.controls.password.invalid"
+            aria-describedby="password-status"
+            class="w-full rounded-lg border border-border-soft bg-bg py-3 pl-4 pr-12 text-text outline-none focus:border-accent"
+          />
+
+          <button
+            type="button"
+            (click)="showPassword.set(!showPassword())"
+            [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+            aria-controls="password"
+            class="absolute inset-y-0 right-0 flex cursor-pointer items-center justify-center px-3 text-text-secondary hover:text-text"
+          >
+            <tui-icon
+              [icon]="showPassword() ? '@tui.eye-off' : '@tui.eye'"
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+
+        <div id="password-status" aria-live="polite" class="empty:hidden">
+          @if (form.controls.password.value) {
+            @if (form.controls.password.hasError('minlength')) {
+              <p class="text-sm text-red-500">
+                8 caractères minimum.
+              </p>
+            } @else {
+              <div class="flex flex-col gap-1.5">
+                <div class="flex gap-1" aria-hidden="true">
+                  @for (level of [1, 2, 3, 4]; track level) {
+                    <div
+                      class="h-1 flex-1 rounded-full transition-colors"
+                      [class.bg-border-soft]="passwordStrength() < level"
+                      [class.bg-red-500]="passwordStrength() >= level && passwordStrength() === 1"
+                      [class.bg-amber-500]="passwordStrength() >= level && passwordStrength() === 2"
+                      [class.bg-lime-500]="passwordStrength() >= level && passwordStrength() === 3"
+                      [class.bg-green-500]="passwordStrength() >= level && passwordStrength() === 4"
+                    ></div>
+                  }
+                </div>
+
+                <p
+                  class="text-xs font-medium"
+                  [class.text-red-500]="passwordStrength() === 1"
+                  [class.text-amber-500]="passwordStrength() === 2"
+                  [class.text-lime-500]="passwordStrength() === 3"
+                  [class.text-green-500]="passwordStrength() === 4"
+                >
+                  Robustesse : {{ passwordStrengthLabel() }}
+                </p>
+              </div>
+            }
+          } @else if (form.controls.password.touched) {
+            <p class="text-sm text-red-500">
+              Le mot de passe est obligatoire.
+            </p>
+          }
+        </div>
+      </div>
+
+      @if (errorMessage()) {
+        <p role="alert" class="text-sm text-red-500">
+          {{ errorMessage() }}
+        </p>
+      }
+
+      <button
+        tuiButton
+        appearance="primary"
+        type="submit"
+        size="l"
+        [disabled]="loading() || form.pending"
+      >
+        {{ loading() ? 'Inscription...' : "S'inscrire" }}
+      </button>
+
+    </form>
+
+    <p class="mt-4 text-center text-sm text-text-secondary">
+      Déjà un compte ?
+      <a routerLink="/login" class="font-semibold text-accent hover:underline">
+        Se connecter
+      </a>
+    </p>
+
+  </div>
+</section>
